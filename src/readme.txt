@@ -1,0 +1,1 @@
+python -m svhn run config/experiment_plan.yaml

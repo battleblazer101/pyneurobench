@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build artefacts
+build/
+dist/
+*.egg-info/
+
+# Machine-learning artefacts
+*.h5
+*.hdf5
+*.keras
+*.ckpt
+checkpoints/
+
+# Dataset
+/data/
+
+# Generated results
+reports/generated/
+reports/figures/
+
+# OS
+.DS_Store
+Thumbs.db
+
+/report/report.toc
+/report/report.aux
+/report/report.lof
+/report/report.log
+/report/report.lot
+/report/report.out
+/report/report.pdf
+/report/report.synctex.gz
+/report/report.tex
+
+/tools/
+
+#/report/document.tex
+/report/document1.tex
+
+/report/document3.tex
+/report/document.aux
+/report/document.log
+/report/document.out
+/report/document.synctex.gz
+/report/document.toc
+/report/document2.tex

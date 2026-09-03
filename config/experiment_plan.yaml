@@ -1,0 +1,117 @@
+session:
+  name: "Training Test 1"
+
+data:
+  path: "data/SVHN_single_grey1.h5"
+
+output:
+  path: "results/session1"
+
+experiments:
+
+  - name: "ANN Baseline"
+    architecture: "ANN"
+
+    layers:
+      - type: "Flatten"
+      - type: "Dense"
+        units: 512
+        activation: "relu"
+      - type: "Dropout"
+        rate: 0.25
+      - type: "Dense"
+        units: 10
+        activation: "softmax"
+
+    optimizer: "Adam"
+    learning_rate: 0.001
+    batch_size: 128
+    epochs: 20
+    evaluate_test_set: true
+    scoring_average: "weighted"
+
+
+  - name: "CNN Baseline"
+    architecture: "CNN"
+
+    layers:
+      - type: "Conv2D"
+        filters: 32
+        kernel_size: 3
+        activation: "relu"
+      - type: "MaxPooling2D"
+        pool_size: 2
+      - type: "Conv2D"
+        filters: 64
+        kernel_size: 3
+        activation: "relu"
+      - type: "MaxPooling2D"
+        pool_size: 2
+      - type: "Flatten"
+      - type: "Dense"
+        units: 128
+        activation: "relu"
+      - type: "Dropout"
+        rate: 0.25
+      - type: "Dense"
+        units: 10
+        activation: "softmax"
+
+    optimizer: "Adam"
+    learning_rate: 0.001
+    batch_size: 128
+    epochs: 20
+    evaluate_test_set: true
+    scoring_average: "weighted"
+
+
+  - name: "CNN GRU"
+    architecture: "CNN_GRU"
+
+    convolution:
+      filters: [32, 64]
+      kernel_size: 3
+      pooling: 2
+
+    recurrent:
+      units: 128
+      use_cudnn: false
+      return_sequences: false
+
+    classifier:
+      units: 128
+      activation: "relu"
+      dropout: 0.25
+
+    optimizer: "Adam"
+    learning_rate: 0.001
+    batch_size: 128
+    epochs: 20
+    evaluate_test_set: true
+    scoring_average: "weighted"
+
+
+  - name: "CNN LSTM"
+    architecture: "CNN_LSTM"
+
+    convolution:
+      filters: [32, 64]
+      kernel_size: 3
+      pooling: 2
+
+    recurrent:
+      units: 128
+      use_cudnn: false
+      return_sequences: false
+
+    classifier:
+      units: 128
+      activation: "relu"
+      dropout: 0.25
+
+    optimizer: "Adam"
+    learning_rate: 0.001
+    batch_size: 128
+    epochs: 20
+    evaluate_test_set: true
+    scoring_average: "weighted"
