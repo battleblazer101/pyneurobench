@@ -1,4 +1,4 @@
-# SVHN Digit Recognition Investigation
+# PyNeuroBench
 
 ## Overview
 
